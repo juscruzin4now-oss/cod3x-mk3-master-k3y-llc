@@ -1,0 +1,29 @@
+{
+  "name": "Foundry Dev",
+  "image": "mcr.microsoft.com/devcontainers/rust:1-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "18"
+    }
+  },
+  "postCreateCommand": "curl -L https://foundry.paradigm.xyz | bash && /root/.foundry/bin/foundryup",
+  "containerEnv": {
+    "PATH": "/root/.foundry/bin:${PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "Juan Blanco.solidity",
+        "GitHub.copilot"
+      ],
+      "settings": {
+        "[solidity]": {
+          "editor.defaultFormatter": "Juan Blanco.solidity",
+          "editor.formatOnSave": true
+        }
+      }
+    }
+  }
+}
